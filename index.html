@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <title>QuestLog: Retro RPG Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d0d1a;
+            --primary: #4cc9f0;
+            --secondary: #7209b7;
+            --accent: #f72585;
+            --success: #4ade80;
+            --warning: #facc15;
+            --panel-bg: #1a1a2e;
+        }
+
+        body {
+            font-family: 'VT323', monospace;
+            background-color: var(--bg-color);
+            color: #e2e8f0;
+            overflow-x: hidden;
+            font-size: 1.25rem;
+            image-rendering: pixelated;
+        }
+
+        .font-pixel {
+            font-family: 'Press Start 2P', cursive;
+            text-transform: uppercase;
+        }
+
+        /* Retro Pixel Border */
+        .pixel-border {
+            position: relative;
+            background: var(--panel-bg);
+            box-shadow: 
+                0 -4px 0 0 var(--panel-bg),
+                0 4px 0 0 var(--panel-bg),
+                -4px 0 0 0 var(--panel-bg),
+                4px 0 0 0 var(--panel-bg),
+                0 -8px 0 0 #000,
+                0 8px 0 0 #000,
+                -8px 0 0 0 #000,
+                4px 0 0 0 #000,
+                8px 0 0 0 #000;
+            margin: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pixel-button {
+            position: relative;
+            display: inline-block;
+            padding: 10px 20px;
+            background: #334155;
+            box-shadow: inset -4px -4px 0 0 #1e293b, inset 4px 4px 0 0 #475569;
+            border: none;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .pixel-button:active {
+            box-shadow: inset 4px 4px 0 0 #1e293b, inset -4px -4px 0 0 #475569;
+            transform: translateY(2px);
+        }
+
+        .pixel-button-primary {
+            background: #3b82f6;
+            box-shadow: inset -4px -4px 0 0 #1d4ed8, inset 4px 4px 0 0 #60a5fa;
+        }
+
+        .pixel-progress {
+            height: 16px;
+            background: #000;
+            border: 2px solid #334155;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pixel-progress-bar {
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--primary),
+                var(--primary) 10px,
+                #3b82f6 10px,
+                #3b82f6 20px
+            );
+        }
+
+        /* Scanline Effect */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 118, 0.03));
+            z-index: 9999;
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+
+        @keyframes shake {
+          0%, 100% { transform: translateX(0); }
+          25% { transform: translateX(-5px); }
+          75% { transform: translateX(5px); }
+        }
+        .animate-shake {
+          animation: shake 0.2s ease-in-out infinite;
+        }
+
+        .crt-glow {
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+        }
+
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            box-shadow: inset -2px -2px 0 0 #1e293b;
+        }
+
+        @keyframes spin-pixel {
+          0% { transform: rotate(0deg); }
+          25% { transform: rotate(90deg); }
+          50% { transform: rotate(180deg); }
+          75% { transform: rotate(270deg); }
+          100% { transform: rotate(360deg); }
+        }
+        .animate-spin-pixel {
+          animation: spin-pixel 1s steps(4) infinite;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "vite": "https://esm.sh/vite@^7.3.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

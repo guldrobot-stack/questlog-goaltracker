@@ -1,0 +1,53 @@
+{
+  "goals": [
+    {
+      "id": "1",
+      "title": "Outdoor Gym Session",
+      "target": 2,
+      "unit": "sessions",
+      "frequency": "weekly"
+    },
+    {
+      "id": "2",
+      "title": "Followed Guided Meals",
+      "target": 1,
+      "unit": "success",
+      "frequency": "daily"
+    },
+    {
+      "id": "3",
+      "title": "Daily Mindfulness",
+      "target": 10,
+      "unit": "minutes",
+      "frequency": "daily"
+    },
+    {
+      "id": "4",
+      "title": "Nature Walks",
+      "target": 3,
+      "unit": "walks",
+      "frequency": "weekly"
+    },
+    {
+      "id": "5",
+      "title": "Sugar-Free Days",
+      "target": 5,
+      "unit": "days",
+      "frequency": "weekly"
+    },
+    {
+      "id": "6",
+      "title": "Phone Usage Limit",
+      "target": 60,
+      "unit": "minutes",
+      "frequency": "daily"
+    },
+    {
+      "id": "7",
+      "title": "Weekly step count",
+      "target": 70000,
+      "unit": "steps",
+      "frequency": "weekly"
+    }
+  ]
+}
